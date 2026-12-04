@@ -1,13 +1,11 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
-# https://docs.github.com/github/administering-a-repository/configuration-options-for-dependency-updates
+# Dependabot 配置（已调整：不再自动开 PR，仅在仓库内报告更新）
+# 原上游配置会每周自动创建 PR，导致大量失败的 CI 运行。
+# 如需恢复自动更新，把 open-pull-requests-limit 调回正值即可。
 
 version: 2
 registries:
   maven-google:
     type: maven-repository
-    # url: https://maven.google.com
     url: https://dl.google.com/dl/android/maven2/
     password: dummy
     username: dummy
@@ -28,18 +26,19 @@ updates:
     schedule:
       interval: "weekly"
     registries: "*"
-    open-pull-requests-limit: 20
+    open-pull-requests-limit: 0
     groups:
       kotlin_KSP:
         patterns:
           - "org.jetbrains.kotlin:*"
           - "com.google.devtools.ksp"
-  # Maintain dependencies for GitHub Actions
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 0
   - package-ecosystem: npm
     directory: "modules/web"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 0
